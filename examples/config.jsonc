@@ -1,0 +1,22 @@
+// Example provider config. Replace with your own providers and keys.
+{
+  "provider": {
+    "example-a": {
+      "name": "Example A",
+      "npm": "@ai-sdk/openai-compatible",
+      "options": { "baseURL": "https://api.example-a.com/v1", "apiKey": "sk-example" },
+      "models": {
+        "big-model": { "name": "Big", "limit": { "context": 1000000, "output": 128000 } },
+        "fast-model": { "name": "Fast", "limit": { "context": 128000, "output": 8192 } }
+      }
+    },
+    "example-b": {
+      "name": "Example B (free tier)",
+      "npm": "@ai-sdk/openai-compatible",
+      "options": { "baseURL": "https://api.example-b.com/v1", "apiKey": "sk-example-2" },
+      "models": {
+        "free-model": { "name": "Free", "limit": { "context": 32768, "output": 4096 } }
+      }
+    }
+  }
+}

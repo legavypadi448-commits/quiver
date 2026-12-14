@@ -1,0 +1,14 @@
+{
+  "name": "quiver",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "One OpenAI-compatible endpoint in front of many providers, with honest quota accounting and rotation",
+  "bin": { "quiver": "./quiver.mjs", "quiver-chat": "./cli.mjs" },
+  "scripts": {
+    "start": "node quiver.mjs",
+    "test": "node tests/error-200.test.mjs"
+  },
+  "engines": { "node": ">=22.13" },
+  "license": "MIT"
+}

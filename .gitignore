@@ -1,0 +1,7 @@
+node_modules/
+*.log
+*.out
+*.err
+.env
+store/*.json
+store/*.sqlite
