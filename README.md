@@ -42,9 +42,10 @@ node cli.mjs "объясни, что такое resource group" --model strong
 ## Config
 
 `examples/config.jsonc` shows the shape: a `provider` map, each with
-`options.baseURL`, `options.apiKey` and a `models` map. Which models belong to
-which pool is set in `POOL_SPEC` inside `quiver.mjs` (edit it for your own
-providers).
+`options.baseURL`, `options.apiKey` and a `models` map, plus an optional `pools`
+map that assigns provider/models to `free` (`auto`), `strong` (`strong`,
+`architect`) and `orchestrator` (`top`). Without `pools`, the built-in
+`POOL_SPEC` in `quiver.mjs` is used.
 
 ## Tests
 

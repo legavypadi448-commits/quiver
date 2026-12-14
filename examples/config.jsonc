@@ -1,5 +1,13 @@
 // Example provider config. Replace with your own providers and keys.
+// `pools` decides which provider/model goes to which alias:
+//   free   -> "auto"    (cheap shelf)
+//   strong -> "strong"  / "architect"
+//   orchestrator -> "top"
 {
+  "pools": {
+    "free": { "example-b": ["free-model"] },
+    "strong": { "example-a": ["big-model"] }
+  },
   "provider": {
     "example-a": {
       "name": "Example A",

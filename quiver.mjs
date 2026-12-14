@@ -187,16 +187,20 @@ function loadProviderConfig() {
       const raw = readFileSync(p, 'utf8');
       let json;
       try { json = JSON.parse(raw); } catch { json = JSON.parse(stripJsonc(raw)); }
-      if (json?.provider) return { path: p, providers: json.provider, disabled: json.disabled_providers || [] };
+      if (json?.provider) return { path: p, providers: json.provider, disabled: json.disabled_providers || [], spec: json.pools || null };
     } catch { /* try next */ }
   }
   throw new Error('No OpenCode provider config found (opencode.jsonc).');
 }
 
-function buildPools(providers, disabled = []) {
+function buildPools(providers, disabled = [], spec = null) {
   const pools = { free: [], strong: [], orchestrator: [] };
   const off = new Set(disabled);
-  for (const [tier, byProvider] of Object.entries(POOL_SPEC)) {
+  // Pools come from the config when it declares them, so quiver works with any
+  // provider set out of the box; POOL_SPEC stays as the built-in default.
+  const effective = spec ? { ...pools, ...spec } : POOL_SPEC;
+  for (const [tier, byProvider] of Object.entries(effective)) {
+    if (!pools[tier]) pools[tier] = [];
     for (const [pid, models] of Object.entries(byProvider)) {
       // A provider disabled in OpenCode must not be resurrected by the router:
       // those keys are retired/quota-dead and only burn rotation slots.
@@ -226,8 +230,8 @@ function buildPools(providers, disabled = []) {
 // ROUTER STATE
 // ---------------------------------------------------------------------------
 
-const { path: cfgPath, providers, disabled } = loadProviderConfig();
-const pools = buildPools(providers, disabled);
+const { path: cfgPath, providers, disabled, spec } = loadProviderConfig();
+const pools = buildPools(providers, disabled, spec);
 const all = [...pools.free, ...pools.strong, ...pools.orchestrator];
 const byId = new Map(all.map((e) => [e.id, e]));
 
